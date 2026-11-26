@@ -1258,6 +1258,35 @@
       });
     });
   </script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const project = params.get("project");
+
+    if (!project) return;
+
+    const modalElement = document.getElementById(
+      `${project}Modal`
+    );
+
+    const portfolio = document.getElementById("portfolio");
+
+    if (!modalElement || !portfolio || !window.bootstrap?.Modal) {
+      return;
+    }
+
+    portfolio.scrollIntoView({
+      behavior: "auto",
+      block: "start"
+    });
+
+    requestAnimationFrame(() => {
+      bootstrap.Modal.getOrCreateInstance(modalElement).show();
+    });
+  });
+</script>
+
 </body>
 
 </html>
